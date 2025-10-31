@@ -1,0 +1,21 @@
+version: "3.8"
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: youknowtech_api
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      # Add your env here or use an env_file for secrets
+      # - SUPABASE_URL=...
+      # - SUPABASE_ANON_KEY=...
+    ports:
+      - "4000:4000"
+    # For secrets, uncomment to load a .env file (not copied into image)
+    # env_file:
+    #   - .env
+
+
