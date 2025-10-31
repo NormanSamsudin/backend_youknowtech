@@ -2,6 +2,7 @@
 require('dotenv').config();
 const express = require("express");
 const authRouter = require("./modules/auth/auth.routes");
+const projectRouter = require("./modules/project/project.routes");
 const app = express();
 
 app.use(express.json({ limit: "10kb" }));
@@ -12,6 +13,7 @@ setupSwagger(app);
 
 // Register routes
 app.use(authRouter);
+app.use(projectRouter);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, function () {
