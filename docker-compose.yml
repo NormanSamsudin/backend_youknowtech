@@ -17,5 +17,7 @@ services:
     # For secrets, uncomment to load a .env file (not copied into image)
     # env_file:
     #   - .env
+    env_file:
+      - .env
 
 
