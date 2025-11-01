@@ -1,12 +1,40 @@
 const { supabase } = require('../../utils/supabaseClient');
 
-
 async function createProject(project) {
-    const { project_name, contact_name_1, location, contact_number_1 } = project;
+    // Only include fields that are provided (allows partial data)
+    const projectData = {};
+    const allowedFields = [
+        'project_name', 
+        'contact_name_1', 
+        'contact_name_2', 
+        'contact_name_3',
+        'location', 
+        'contact_number_1', 
+        'contact_number_2', 
+        'bg_image_url_1', 
+        'bg_image_url_2', 
+        'start_date', 
+        'father_name', 
+        'mother_name', 
+        'bride_name', 
+        'groom_name', 
+        'map_embeded_link', 
+        'google_map_direction', 
+        'waze_direction'
+    ];
+    
+    // Only add fields that are provided and in the allowed list
+    allowedFields.forEach(field => {
+        if (project[field] !== undefined) {
+            projectData[field] = project[field];
+        }
+    });
+
     const { data, error } = await supabase
         .from('project_wedding')
-        .insert([{ project_name, contact_name_1, location, contact_number_1 }])
-        .select();
+        .insert([projectData])
+        .select('*');
+
     if (error) throw error;
     return data[0];
 }
@@ -14,7 +42,8 @@ async function createProject(project) {
 async function listProjects() {
     const { data, error } = await supabase
         .from('project_wedding') 
-        .select('id, project_name, contact_name_1, location, contact_number_1');
+        .select('*');
+
     if (error) throw error;
     return data;
 }
@@ -22,24 +51,46 @@ async function listProjects() {
 async function getProjectById(id) {
     const { data, error } = await supabase
         .from('project_wedding')
-        .select('id, project_name, contact_name_1, location, contact_number_1')
+        .select('*')
         .eq('id', id)
         .single();
+
     if (error) return null;
     return data;
 }
 
 async function updateProject(id, updates) {
-    const allowed = ['project_name', 'contact_name_1', 'location', 'contact_number_1'];
+    const allowed = [
+        'project_name', 
+        'contact_name_1', 
+        'contact_name_2', 
+        'contact_name_3',
+        'location', 
+        'contact_number_1', 
+        'contact_number_2', 
+        'bg_image_url_1', 
+        'bg_image_url_2', 
+        'start_date', 
+        'father_name', 
+        'mother_name', 
+        'bride_name', 
+        'groom_name', 
+        'map_embeded_link', 
+        'google_map_direction', 
+        'waze_direction'
+    ];
+
     const payload = Object.fromEntries(
         Object.entries(updates).filter(([k, v]) => allowed.includes(k) && v !== undefined)
     );
+
     const { data, error } = await supabase
         .from('project_wedding')
         .update(payload)
         .eq('id', id)
-        .select()
+        .select('*')
         .single();
+
     if (error) throw error;
     return data;
 }
@@ -49,6 +100,7 @@ async function deleteProject(id) {
         .from('project_wedding')
         .delete()
         .eq('id', id);
+
     if (error) throw error;
 }
 
@@ -59,5 +111,3 @@ module.exports = {
     updateProject,
     deleteProject,
 };
-
-
