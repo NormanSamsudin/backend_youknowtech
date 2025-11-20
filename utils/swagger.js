@@ -20,6 +20,9 @@ const options = {
     },
     servers: [
       {
+        url: 'https://api.youknowtech.duckdns.org',
+      },
+      {
         url: 'http://localhost:4000',
       },
     ],
